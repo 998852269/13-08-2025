@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Avaliação de Conhecimentos Gerais</title>
+<style>
+    /* === ESTILO PERSONALIZADO === */
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #f9e0f4, #f1c0d4);
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background-color: #d06b8e; /* Rosa suave */
+        color: white;
+        text-align: center;
+        padding: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+    main {
+        max-width: 700px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+    }
+    h1 {
+        text-align: center;
+        color: #d06b8e; /* Rosa suave */
+    }
+    .pergunta {
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #d06b8e; /* Rosa suave */
+    }
+    .alternativas {
+        margin-bottom: 25px;
+    }
+    label {
+        display: block;
+        background: #f9c9e5; /* Rosa claro */
+        padding: 8px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 5px;
+    }
+    label:hover {
+        background: #f1a7c6; /* Rosa mais intenso */
+    }
+    button {
+        background: #e67396; /* Rosa médio */
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #d06b8e; /* Rosa suave */
+    }
+    .resultado {
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 18px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    Nome: laurinha 3b
+</header>
+
+<main>
+    <h1>Avaliação de Conhecimentos Gerais</h1>
+    <div id="quiz"></div>
+    <button onclick="enviarAvaliacao()">Enviar</button>
+    <div id="resultado" class="resultado"></div>
+</main>
+
+<script>
+    // === LISTA DE PERGUNTAS ===
+    const perguntas = [
+        {
+            enunciado: "Quanto é 7 x 8?",
+            alternativas: [
+                { texto: "56", correta: true },
+                { texto: "54", correta: false },
+                { texto: "58", correta: false }
+            ]
+        },
+        {
+            enunciado: "Qual é a capital do Japão?",
+            alternativas: [
+                { texto: "Tóquio", correta: true },
+                { texto: "Pequim", correta: false },
+                { texto: "Seul", correta: false }
+            ]
+        },
+        {
+            enunciado: "Quem foi o filósofo grego que fundou a Academia?",
+            alternativas: [
+                { texto: "Platão", correta: true },
+                { texto: "Aristóteles", correta: false },
+                { texto: "Sócrates", correta: false }
+            ]
+        },
+        {
+            enunciado: "Qual é a tradução da palavra 'cat' em inglês?",
+            alternativas: [
+                { texto: "Gato", correta: true },
+                { texto: "Cão", correta: false },
+                { texto: "Peixe", correta: false }
+            ]
+        },
+        {
+            enunciado: "Qual é o maior país do mundo em área?",
+            alternativas: [
+                { texto: "Rússia", correta: true },
+                { texto: "Canadá", correta: false },
+                { texto: "Estados Unidos", correta: false }
+            ]
+        }
+    ];
+
+    const quizContainer = document.getElementById("quiz");
+
+    // === MOSTRA TODAS AS PERGUNTAS E ALTERNATIVAS ===
+    function mostraPerguntas() {
+        perguntas.forEach((pergunta, index) => {
+            const perguntaElem = document.createElement("div");
+            perguntaElem.classList.add("pergunta");
+            perguntaElem.textContent = `${index + 1}. ${pergunta.enunciado}`;
+            quizContainer.appendChild(perguntaElem);
+
+            const alternativasElem = document.createElement("div");
+            alternativasElem.classList.add("alternativas");
+
+            mostraAlternativas(pergunta.alternativas, index, alternativasElem);
+
+            quizContainer.appendChild(alternativasElem);
+        });
+    }
+
+    // === GERA OS RADIO BUTTONS DE CADA PERGUNTA ===
+    function mostraAlternativas(alternativas, indexPergunta, container) {
+        alternativas.forEach((alternativa) => {
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `pergunta${indexPergunta}`;
+            input.value = alternativa.correta;
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(alternativa.texto));
+            container.appendChild(label);
+        });
+    }
+
+    // === FUNÇÃO AO CLICAR EM "ENVIAR" ===
+    function enviarAvaliacao() {
+        let acertos = 0;
+        perguntas.forEach((_, index) => {
+            const selecionado = document.querySelector(`input[name="pergunta${index}"]:checked`);
+            if (selecionado && selecionado.value === "true") {
+                acertos++;
+            }
+        });
+
+        const resultadoElem = document.getElementById("resultado");
+        resultadoElem.textContent = `Você acertou ${acertos} de ${perguntas.length} questões!`;
+    }
+
+    // Chama função para exibir perguntas ao carregar
+    mostraPerguntas();
+</script>
+
+</body>
+</html>
